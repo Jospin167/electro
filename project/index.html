@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Votre Boutique Électronique</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top container">
+            <div class="logo">
+                <i class="fas fa-laptop-code"></i>
+                <span>TechStore</span>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Rechercher un produit...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+                <div class="search-results" id="search-results"></div>
+            </div>
+
+            <div class="user-actions">
+                <button class="action-btn" id="wishlist-btn">
+                    <i class="far fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </button>
+                <button class="action-btn" id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="action-btn" id="user-btn">
+                    <i class="far fa-user"></i>
+                </button>
+            </div>
+        </div>
+
+        <nav>
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="#" data-page="home">Accueil</a></li>
+                    <li><a href="#" data-page="smartphones">Smartphones</a></li>
+                    <li><a href="#" data-page="laptops">Ordinateurs</a></li>
+                    <li><a href="#" data-page="tablets">Tablettes</a></li>
+                    <li><a href="#" data-page="accessories">Accessoires</a></li>
+                    <li><a href="#" data-page="promotions">Promotions</a></li>
+                    <li><a href="#" data-page="compare">Comparer</a></li>
+                    <li><a href="#" data-page="about">À propos</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Pages de contenu -->
+    <main id="main-content">
+        <!-- Page Accueil -->
+        <section class="page active" id="home-page">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Les Dernières Innovations Technologiques</h1>
+                    <p>Découvrez notre sélection de produits high-tech aux meilleurs prix</p>
+                    <button class="cta-button" data-page="promotions">Voir les Promotions</button>
+                </div>
+            </div>
+
+            <section class="categories container">
+                <h2>Nos Catégories</h2>
+                <div class="categories-grid">
+                    <div class="category-card" data-page="smartphones">
+                        <div class="category-icon">📱</div>
+                        <h3>Smartphones</h3>
+                        <p>Derniers modèles iOS et Android</p>
+                    </div>
+                    <div class="category-card" data-page="laptops">
+                        <div class="category-icon">💻</div>
+                        <h3>Ordinateurs</h3>
+                        <p>PC portables et de bureau</p>
+                    </div>
+                    <div class="category-card" data-page="tablets">
+                        <div class="category-icon">📟</div>
+                        <h3>Tablettes</h3>
+                        <p>Tablettes et iPad</p>
+                    </div>
+                    <div class="category-card" data-page="accessories">
+                        <div class="category-icon">🎧</div>
+                        <h3>Accessoires</h3>
+                        <p>Casques, chargeurs, etc.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-products container">
+                <h2>Produits Populaires</h2>
+                <div class="products-grid" id="featured-products">
+                    <!-- Produits en vedette -->
+                </div>
+            </section>
+        </section>
+
+        <!-- Page Smartphones -->
+        <section class="page" id="smartphones-page">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Smartphones</h1>
+                    <p>Découvrez notre gamme de smartphones dernière génération</p>
+                </div>
+            </div>
+            <div class="container">
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Marque:</label>
+                        <select id="smartphone-brand">
+                            <option value="all">Toutes</option>
+                            <option value="apple">Apple</option>
+                            <option value="samsung">Samsung</option>
+                            <option value="xiaomi">Xiaomi</option>
+                            <option value="google">Google</option>
+                            <option value="oneplus">OnePlus</option>
+                            <option value="nothing">Nothing</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Prix:</label>
+                        <select id="smartphone-price">
+                            <option value="all">Tous</option>
+                            <option value="0-500">Moins de 500€</option>
+                            <option value="500-1000">500€ - 1000€</option>
+                            <option value="1000+">Plus de 1000€</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="products-grid" id="smartphones-products">
+                    <!-- Smartphones -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Ordinateurs -->
+        <section class="page" id="laptops-page">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Ordinateurs</h1>
+                    <p>PC portables et de bureau pour tous les usages</p>
+                </div>
+            </div>
+            <div class="container">
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Type:</label>
+                        <select id="laptop-type">
+                            <option value="all">Tous</option>
+                            <option value="ultrabook">Ultrabook</option>
+                            <option value="gaming">Gaming</option>
+                            <option value="workstation">Workstation</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Marque:</label>
+                        <select id="laptop-brand">
+                            <option value="all">Toutes</option>
+                            <option value="apple">Apple</option>
+                            <option value="dell">Dell</option>
+                            <option value="hp">HP</option>
+                            <option value="lenovo">Lenovo</option>
+                            <option value="asus">Asus</option>
+                            <option value="microsoft">Microsoft</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="products-grid" id="laptops-products">
+                    <!-- Ordinateurs -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Tablettes -->
+        <section class="page" id="tablets-page">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Tablettes</h1>
+                    <p>Tablettes tactiles pour le travail et les loisirs</p>
+                </div>
+            </div>
+            <div class="container">
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Taille:</label>
+                        <select id="tablet-size">
+                            <option value="all">Toutes</option>
+                            <option value="small">8-10 pouces</option>
+                            <option value="medium">10-12 pouces</option>
+                            <option value="large">12+ pouces</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Marque:</label>
+                        <select id="tablet-brand">
+                            <option value="all">Toutes</option>
+                            <option value="apple">Apple</option>
+                            <option value="samsung">Samsung</option>
+                            <option value="lenovo">Lenovo</option>
+                            <option value="microsoft">Microsoft</option>
+                            <option value="xiaomi">Xiaomi</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="products-grid" id="tablets-products">
+                    <!-- Tablettes -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Accessoires -->
+        <section class="page" id="accessories-page">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Accessoires</h1>
+                    <p>Tous les accessoires pour compléter votre setup</p>
+                </div>
+            </div>
+            <div class="container">
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Type:</label>
+                        <select id="accessory-type">
+                            <option value="all">Tous</option>
+                            <option value="audio">Audio</option>
+                            <option value="charging">Chargeurs</option>
+                            <option value="protection">Protection</option>
+                            <option value="computing">Périphériques</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="products-grid" id="accessories-products">
+                    <!-- Accessoires -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Promotions -->
+        <section class="page" id="promotions-page">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Promotions</h1>
+                    <p>Les meilleures offres du moment</p>
+                </div>
+            </div>
+            <div class="container">
+                <div class="promo-banner">
+                    <div class="promo-content">
+                        <h2>Soldes d'Hiver</h2>
+                        <p>Jusqu'à -40% sur une sélection de produits</p>
+                        <span class="promo-timer" id="promo-timer"></span>
+                    </div>
+                </div>
+                <div class="products-grid" id="promotions-products">
+                    <!-- Produits en promotion -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Détail Produit -->
+        <section class="page" id="product-detail-page">
+            <div class="page-header">
+                <div class="container">
+                    <button class="btn-secondary" onclick="showPage(previousPage)"><i class="fas fa-arrow-left"></i>
+                        Retour</button>
+                    <h1 id="product-detail-name"></h1>
+                </div>
+            </div>
+            <div class="container">
+                <div class="product-detail">
+                    <div class="product-detail-image">
+                        <img id="detail-product-image" src="" alt="">
+                    </div>
+                    <div class="product-detail-info">
+                        <div class="product-price-large">
+                            <span id="detail-product-price"></span>
+                            <span id="detail-product-old-price" class="product-old-price"></span>
+                            <span id="detail-product-promo" class="product-promo"></span>
+                        </div>
+                        <p id="detail-product-description" class="product-description"></p>
+
+                        <div class="product-specs" id="product-specs">
+                            <!-- Spécifications dynamiques -->
+                        </div>
+
+                        <div class="stock-info" id="stock-info">
+                            <!-- Information de stock -->
+                        </div>
+
+                        <div class="product-actions-large">
+                            <button class="btn-primary" onclick="addToCart(currentProductId)">
+                                <i class="fas fa-cart-plus"></i> Ajouter au panier
+                            </button>
+                            <button class="btn-secondary" id="detail-wishlist-btn"
+                                onclick="toggleWishlist(currentProductId)">
+                                <i class="far fa-heart"></i> Ajouter aux favoris
+                            </button>
+                            <button class="btn-secondary" onclick="addToCompare(currentProductId)">
+                                <i class="fas fa-balance-scale"></i> Comparer
+                            </button>
+                        </div>
+
+                        <div class="coupon-section">
+                            <div class="coupon-input">
+                                <input type="text" id="coupon-code" placeholder="Code promo">
+                                <button class="btn-secondary" onclick="applyCoupon()">Appliquer</button>
+                            </div>
+                            <div id="coupon-message"></div>
+                        </div>
+
+                        <div class="product-reviews">
+                            <h3>Avis clients</h3>
+                            <div id="product-reviews-list">
+                                <!-- Avis dynamiques -->
+                            </div>
+                            <button class="btn-secondary" onclick="openReviewModal()">Laisser un avis</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Comparaison -->
+        <section class="page" id="compare-page">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Comparaison de produits</h1>
+                </div>
+            </div>
+            <div class="container">
+                <div id="compare-products">
+                    <!-- Produits à comparer -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Compte -->
+        <section class="page" id="account-page">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Mon Compte</h1>
+                </div>
+            </div>
+            <div class="container">
+                <div class="account-tabs">
+                    <button class="tab-btn active" data-tab="profile">Profil</button>
+                    <button class="tab-btn" data-tab="orders">Mes Commandes</button>
+                    <button class="tab-btn" data-tab="addresses">Adresses</button>
+                </div>
+
+                <div class="tab-content active" id="profile-tab">
+                    <div class="account-info">
+                        <h3>Informations personnelles</h3>
+                        <div class="info-item">
+                            <strong>Nom:</strong> <span id="account-name"></span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Email:</strong> <span id="account-email"></span>
+                        </div>
+                        <button class="btn-secondary" onclick="logout()">Déconnexion</button>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="orders-tab">
+                    <h3>Historique des commandes</h3>
+                    <div id="orders-list">
+                        <!-- Commandes dynamiques -->
+                    </div>
+                </div>
+
+                <div class="tab-content" id="addresses-tab">
+                    <h3>Mes adresses</h3>
+                    <div id="addresses-list">
+                        <!-- Adresses dynamiques -->
+                    </div>
+                    <button class="btn-primary" onclick="openAddAddressModal()">Ajouter une adresse</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page À propos -->
+        <section class="page" id="about-page">
+            <div class="page-header">
+                <div class="container">
+                    <h1>À propos de TechStore</h1>
+                </div>
+            </div>
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-section">
+                        <h2>Notre Histoire</h2>
+                        <p>TechStore a été fondé en 2020 avec une vision simple : rendre la technologie accessible à
+                            tous. Depuis nos débuts, nous nous engageons à offrir les derniers produits high-tech aux
+                            meilleurs prix.</p>
+                    </div>
+
+                    <div class="about-section">
+                        <h2>Notre Mission</h2>
+                        <p>Nous croyons que la technologie devrait améliorer la vie de chacun. C'est pourquoi nous
+                            sélectionnons soigneusement chaque produit dans notre catalogue pour garantir qualité,
+                            performance et innovation.</p>
+                    </div>
+
+                    <div class="about-section">
+                        <h2>FAQ</h2>
+                        <div class="faq-list">
+                            <div class="faq-item">
+                                <h3>Quels sont les délais de livraison ?</h3>
+                                <p>La livraison standard prend 2-3 jours ouvrables. La livraison express est disponible
+                                    en 24h.</p>
+                            </div>
+                            <div class="faq-item">
+                                <h3>Quelle est votre politique de retour ?</h3>
+                                <p>Vous pouvez retourner tout produit dans les 30 jours suivant l'achat pour un
+                                    remboursement complet.</p>
+                            </div>
+                            <div class="faq-item">
+                                <h3>Proposez-vous la garantie ?</h3>
+                                <p>Tous nos produits bénéficient d'une garantie constructeur d'au moins 1 an.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Votre Panier</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="coupon-section">
+                    <div class="coupon-input">
+                        <input type="text" id="cart-coupon-code" placeholder="Code promo">
+                        <button class="btn-secondary" onclick="applyCartCoupon()">Appliquer</button>
+                    </div>
+                    <div id="cart-coupon-message"></div>
+                </div>
+                <div class="cart-items" id="cart-items"></div>
+                <div class="cart-total">
+                    <div class="total-line">
+                        <span>Sous-total:</span>
+                        <span id="cart-subtotal">0€</span>
+                    </div>
+                    <div class="total-line">
+                        <span>Réduction:</span>
+                        <span id="cart-discount">0€</span>
+                    </div>
+                    <div class="total-line grand-total">
+                        <strong>Total:</strong>
+                        <strong id="cart-total-price">0€</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary close-modal">Continuer les achats</button>
+                <button class="btn-primary" onclick="proceedToCheckout()">Procéder au paiement</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="wishlist-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Vos Favoris</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="wishlist-items" id="wishlist-items"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary close-modal">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Connexion</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="votre@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Mot de passe</label>
+                    <input type="password" id="login-password" placeholder="Votre mot de passe">
+                </div>
+                <div class="form-options">
+                    <label>
+                        <input type="checkbox" id="remember-me"> Se souvenir de moi
+                    </label>
+                    <a href="#" id="forgot-password">Mot de passe oublié?</a>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="openRegisterModal()">Créer un compte</button>
+                <button class="btn-primary" onclick="login()">Se connecter</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Créer un compte</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="register-name">Nom complet</label>
+                    <input type="text" id="register-name" placeholder="Votre nom complet">
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" placeholder="votre@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Mot de passe</label>
+                    <input type="password" id="register-password" placeholder="Créez un mot de passe">
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm">Confirmer le mot de passe</label>
+                    <input type="password" id="register-confirm" placeholder="Confirmez votre mot de passe">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="openLoginModal()">Déjà un compte?</button>
+                <button class="btn-primary" onclick="register()">Créer le compte</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="review-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Donner votre avis</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="rating-input">
+                    <span>Note:</span>
+                    <div class="stars">
+                        <i class="far fa-star" data-rating="1"></i>
+                        <i class="far fa-star" data-rating="2"></i>
+                        <i class="far fa-star" data-rating="3"></i>
+                        <i class="far fa-star" data-rating="4"></i>
+                        <i class="far fa-star" data-rating="5"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="review-title">Titre</label>
+                    <input type="text" id="review-title" placeholder="Titre de votre avis">
+                </div>
+                <div class="form-group">
+                    <label for="review-content">Votre avis</label>
+                    <textarea id="review-content" rows="4" placeholder="Partagez votre expérience..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary close-modal">Annuler</button>
+                <button class="btn-primary" onclick="submitReview()">Publier l'avis</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Finaliser la commande</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="checkout-steps">
+                    <div class="step active" data-step="1">Adresse</div>
+                    <div class="step" data-step="2">Paiement</div>
+                    <div class="step" data-step="3">Confirmation</div>
+                </div>
+
+                <div class="checkout-content">
+                    <div class="checkout-step active" id="checkout-step-1">
+                        <h4>Adresse de livraison</h4>
+                        <div class="form-group">
+                            <label>Nom complet</label>
+                            <input type="text" id="checkout-name" placeholder="Votre nom complet">
+                        </div>
+                        <div class="form-group">
+                            <label>Adresse</label>
+                            <input type="text" id="checkout-address" placeholder="Votre adresse">
+                        </div>
+                        <div class="form-group">
+                            <label>Ville</label>
+                            <input type="text" id="checkout-city" placeholder="Votre ville">
+                        </div>
+                        <div class="form-group">
+                            <label>Code postal</label>
+                            <input type="text" id="checkout-zip" placeholder="Code postal">
+                        </div>
+                    </div>
+
+                    <div class="checkout-step" id="checkout-step-2">
+                        <h4>Méthode de paiement</h4>
+                        <div class="payment-methods">
+                            <label class="payment-method">
+                                <input type="radio" name="payment" value="card" checked>
+                                <i class="fas fa-credit-card"></i>
+                                Carte de crédit
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="payment" value="paypal">
+                                <i class="fab fa-paypal"></i>
+                                PayPal
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="checkout-step" id="checkout-step-3">
+                        <h4>Confirmation</h4>
+                        <div class="order-summary">
+                            <div id="checkout-summary"></div>
+                            <div class="order-total">
+                                <strong>Total: <span id="checkout-total">0€</span></strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="checkout-prev">Précédent</button>
+                <button class="btn-primary" id="checkout-next">Suivant</button>
+                <button class="btn-primary" id="checkout-confirm" style="display: none;">Confirmer la commande</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>TechStore</h4>
+                    <p>Votre destination pour les dernières innovations technologiques aux meilleurs prix.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Liens Rapides</h4>
+                    <ul>
+                        <li><a href="#" data-page="home">Accueil</a></li>
+                        <li><a href="#" data-page="promotions">Promotions</a></li>
+                        <li><a href="#" data-page="about">À propos</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> +257 79 13 21 92</p>
+                    <p><i class="fas fa-envelope"></i> techstore@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechStore. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
